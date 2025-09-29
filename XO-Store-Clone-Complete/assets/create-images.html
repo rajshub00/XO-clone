@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Create Placeholder Images</title>
+    <style>
+        body { 
+            font-family: Arial, sans-serif; 
+            padding: 20px; 
+            background: #000; 
+            color: #fff; 
+        }
+        canvas { 
+            border: 2px solid #ff6b35; 
+            margin: 10px; 
+            display: block; 
+        }
+        button { 
+            background: #ff6b35; 
+            color: #000; 
+            border: none; 
+            padding: 10px 20px; 
+            margin: 10px; 
+            cursor: pointer; 
+            font-weight: bold; 
+        }
+        .download-link { 
+            display: block; 
+            margin: 10px 0; 
+            color: #ff6b35; 
+            text-decoration: none; 
+        }
+    </style>
+</head>
+<body>
+    <h1>Music Store Clone - Placeholder Image Generator</h1>
+    <p>Generate royalty-free placeholder images with The Weeknd aesthetic. Right-click on each image and "Save image as..." to download them to your assets folder.</p>
+    
+    <h2>Product Images</h2>
+    <canvas id="product1" width="400" height="300"></canvas>
+    <canvas id="product2" width="400" height="300"></canvas>
+    <canvas id="product3" width="400" height="300"></canvas>
+    <canvas id="product4" width="400" height="300"></canvas>
+    
+    <h2>Panel Images</h2>
+    <canvas id="panel1" width="600" height="400"></canvas>
+    <canvas id="panel2" width="600" height="400"></canvas>
+    
+    <button onclick="generateAllImages()">Generate All Images</button>
+    
+    <div id="download-links"></div>
+
+    <script>
+        function generateProductImage(canvasId, title, price, bgColor) {
+            const canvas = document.getElementById(canvasId);
+            const ctx = canvas.getContext('2d');
+            
+            // Background with The Weeknd-style gradient
+            const gradient = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
+            gradient.addColorStop(0, bgColor);
+            gradient.addColorStop(0.5, '#1a0033'); // Deep purple
+            gradient.addColorStop(1, '#000');
+            ctx.fillStyle = gradient;
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            
+            // Add neon-style texture
+            ctx.fillStyle = 'rgba(255, 107, 53, 0.15)';
+            for (let i = 0; i < 30; i++) {
+                const x = Math.random() * canvas.width;
+                const y = Math.random() * canvas.height;
+                ctx.fillRect(x, y, 3, 3);
+            }
+            
+            // Add subtle grid pattern
+            ctx.strokeStyle = 'rgba(255, 107, 53, 0.1)';
+            ctx.lineWidth = 1;
+            for (let x = 0; x < canvas.width; x += 40) {
+                ctx.beginPath();
+                ctx.moveTo(x, 0);
+                ctx.lineTo(x, canvas.height);
+                ctx.stroke();
+            }
+            
+            // Title with glow effect
+            ctx.fillStyle = '#fff';
+            ctx.font = 'bold 22px Arial';
+            ctx.textAlign = 'center';
+            ctx.shadowColor = '#ff6b35';
+            ctx.shadowBlur = 10;
+            ctx.fillText(title, canvas.width/2, canvas.height/2 - 20);
+            ctx.shadowBlur = 0;
+            
+            // Price
+            ctx.fillStyle = '#ff6b35';
+            ctx.font = 'bold 18px Arial';
+            ctx.fillText(price, canvas.width/2, canvas.height/2 + 20);
+            
+            return canvas.toDataURL('image/jpeg', 0.8);
+        }
+        
+        function generatePanelImage(canvasId, title, bgColor) {
+            const canvas = document.getElementById(canvasId);
+            const ctx = canvas.getContext('2d');
+            
+            // Background with urban gradient
+            const gradient = ctx.createRadialGradient(canvas.width/2, canvas.height/2, 0, canvas.width/2, canvas.height/2, canvas.width);
+            gradient.addColorStop(0, bgColor);
+            gradient.addColorStop(0.7, '#000');
+            gradient.addColorStop(1, '#1a0033');
+            ctx.fillStyle = gradient;
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            
+            // Add urban grid pattern
+            ctx.strokeStyle = 'rgba(255, 107, 53, 0.2)';
+            ctx.lineWidth = 2;
+            for (let x = 0; x < canvas.width; x += 60) {
+                for (let y = 0; y < canvas.height; y += 60) {
+                    ctx.strokeRect(x, y, 40, 40);
+                }
+            }
+            
+            // Add neon glow effect
+            ctx.fillStyle = 'rgba(255, 107, 53, 0.1)';
+            for (let i = 0; i < 20; i++) {
+                const x = Math.random() * canvas.width;
+                const y = Math.random() * canvas.height;
+                const size = Math.random() * 10 + 5;
+                ctx.beginPath();
+                ctx.arc(x, y, size, 0, Math.PI * 2);
+                ctx.fill();
+            }
+            
+            // Title with neon effect
+            ctx.fillStyle = '#ff6b35';
+            ctx.font = 'bold 52px Arial';
+            ctx.textAlign = 'center';
+            ctx.shadowColor = '#ff6b35';
+            ctx.shadowBlur = 20;
+            ctx.fillText(title, canvas.width/2, canvas.height/2);
+            ctx.shadowBlur = 0;
+            
+            return canvas.toDataURL('image/jpeg', 0.8);
+        }
+        
+        function generateAllImages() {
+            // Generate product images
+            generateProductImage('product1', 'LIMITED EDITION HOODIE', '$89.00', '#1a1a1a');
+            generateProductImage('product2', 'TOUR T-SHIRT', '$45.00', '#2a2a2a');
+            generateProductImage('product3', 'LIMITED VINYL', '$35.00', '#3a3a3a');
+            generateProductImage('product4', 'ACCESSORIES PACK', '$25.00', '#1a2a1a');
+            
+            // Generate panel images
+            generatePanelImage('panel1', 'MUSIC', '#2a1a1a');
+            generatePanelImage('panel2', 'FILM', '#1a1a2a');
+            
+            alert('Images generated! Right-click on each canvas and save as:\n\nproduct1.jpg\nproduct2.jpg\nproduct3.jpg\nproduct4.jpg\nmusic-panel.jpg\nfilm-panel.jpg');
+        }
+        
+        // Auto-generate on load
+        window.onload = generateAllImages;
+    </script>
+</body>
+</html>
